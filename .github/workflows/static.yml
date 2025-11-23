@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maximização de Lucro em Concorrência Perfeita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            min-height: 600px;
+            padding: 60px 80px;
+            background: white;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e40af;
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e40af;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-bottom: 4px solid #f97316;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e40af;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        li {
+            font-size: 1.3em;
+            padding: 15px 0;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        li::before {
+            content: "•";
+            color: #f97316;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 2em;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.3);
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .cost-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .cost-item-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .cost-item-title {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .cost-item-desc {
+            color: #64748b;
+            font-size: 0.95em;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 5px solid #1e40af;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+        }
+
+        .question-icon {
+            font-size: 1.8em;
+            margin-right: 10px;
+        }
+
+        .derivation {
+            background: #f8fafc;
+            border-left: 4px solid #f97316;
+            padding: 30px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4em;
+            line-height: 2;
+            color: #334155;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 30px 0;
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .comparison-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        .comparison-value {
+            font-size: 1.8em;
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 1.2em;
+        }
+
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .insight-item {
+            background: #f0f9ff;
+            border-left: 5px solid #10b981;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 1.2em;
+        }
+
+        .insight-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .application-item {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+
+        .application-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            font-size: 1.8em;
+            text-align: center;
+            font-style: italic;
+            margin: 30px 0;
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.3);
+            line-height: 1.6;
+        }
+
+        .thank-you {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .thank-you h1 {
+            font-size: 4em;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .thank-you h3 {
+            font-size: 2em;
+            color: #64748b;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 80px;
+            background: #f8fafc;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            font-size: 1.2em;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .note {
+            background: #fef3c7;
+            border-left: 4px solid #fbbf24;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1em;
+            color: #92400e;
+            font-style: italic;
+        }
+
+        .verification {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .student-info {
+            margin-top: 60px;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .student-info p {
+            font-size: 1.2em;
+            color: #64748b;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+                min-height: 500px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                padding: 20px 30px;
+            }
+
+            .question-grid,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .formula-box,
+            .result-box {
+                font-size: 1.5em;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .presentation-container {
+                box-shadow: none;
+            }
+
+            .slide {
+                display: block !important;
+                page-break-after: always;
+            }
+
+            .controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide active">
+            <div style="text-align: center; padding: 40px 0;">
+                <div class="icon">🏪</div>
+                <h1>Maximização de Lucro em Concorrência Perfeita</h1>
+                <p class="subtitle">Análise do Caso Maria's Boutique</p>
+                <div class="student-info">
+                    <p><strong>Nome do Estudante:</strong> _______________________</p>
+                    <p><strong>Data:</strong> 23 de Novembro de 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: QUEM É MARIA -->
+        <div class="slide">
+            <h2>Quem é Maria?</h2>
+            <div style="text-align: center;">
+                <div class="icon">👗</div>
+            </div>
+            <ul>
+                <li>Proprietária da Maria's Boutique</li>
+                <li>Shopping Centro Plaza</li>
+                <li>Mais de 25 lojas concorrentes</li>
+                <li>Tomadora de preço: P = R$ 50,00/peça</li>
+            </ul>
+            <div class="highlight-box">
+                Em um mercado de concorrência perfeita, Maria não pode controlar o preço — ela aceita o preço determinado pelo mercado.
+            </div>
+        </div>
+
+        <!-- SLIDE 3: ESTRUTURA DE CUSTOS -->
+        <div class="slide">
+            <h2>Estrutura de Custos</h2>
+            <div class="formula-box">
+                CT = 100 + 10Q + 2Q²
+            </div>
+            <div class="cost-grid">
+                <div class="cost-item">
+                    <div class="cost-item-icon">💼</div>
+                    <div class="cost-item-title">Custo Fixo (R$ 100)</div>
+                    <div class="cost-item-desc">Aluguel, taxas, licenças</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-icon">📦</div>
+                    <div class="cost-item-title">Custo Variável Linear (10Q)</div>
+                    <div class="cost-item-desc">Compra de peças, embalagens</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-item-icon">📈</div>
+                    <div class="cost-item-title">Custo Variável Crescente (2Q²)</div>
+                    <div class="cost-item-desc">Horas extras, gargalos</div>
+                </div>
+            </div>
+            <div class="note">
+                <strong>Nota:</strong> Use external chart image for cost breakdown
+            </div>
+        </div>
+
+        <!-- SLIDE 4: O DESAFIO -->
+        <div class="slide">
+            <h2>O Desafio de Maria</h2>
+            <div class="question-grid">
+                <div class="question-box">
+                    <span class="question-icon">🎯</span>
+                    <strong>a)</strong> Quantidade para maximizar lucro?
+                </div>
+                <div class="question-box">
+                    <span class="question-icon">💰</span>
+                    <strong>b)</strong> Qual o lucro máximo?
+                </div>
+                <div class="question-box">
+                    <span class="question-icon">⚠️</span>
+                    <strong>c)</strong> Preço mínimo de operação?
+                </div>
+                <div class="question-box">
+                    <span class="question-icon">📊</span>
+                    <strong>d)</strong> Impacto do aumento do CF?
+                </div>
+            </div>
+            <div class="highlight-box" style="text-align: center; margin-top: 40px;">
+                Vamos resolver cada uma dessas questões usando cálculo diferencial e análise marginal!
+            </div>
+        </div>
+
+        <!-- SLIDE 5: FUNÇÃO LUCRO -->
+        <div class="slide">
+            <h2>Construindo a Função Lucro</h2>
+            <div class="derivation">
+                L(Q) = RT - CT<br>
+                L(Q) = 50Q - (100 + 10Q + 2Q²)<br>
+                L(Q) = 50Q - 100 - 10Q - 2Q²<br>
+                <strong style="color: #1e40af;">L(Q) = -100 + 40Q - 2Q²</strong>
+            </div>
+            <div class="formula-box">
+                L(Q) = -100 + 40Q - 2Q²
+            </div>
+            <div class="highlight-box">
+                📌 <strong>Parábola invertida</strong> → tem ponto de máximo!
+            </div>
+        </div>
+
+        <!-- SLIDE 6: OTIMIZAÇÃO -->
+        <div class="slide">
+            <h2>Encontrando o Ponto Ótimo</h2>
+            <div class="derivation">
+                dL/dQ = 40 - 4Q<br><br>
+                <strong>Condição de primeira ordem:</strong> dL/dQ = 0<br><br>
+                40 - 4Q = 0<br>
+                4Q = 40<br>
+                <strong style="color: #10b981; font-size: 1.2em;">Q* = 10 peças/mês</strong>
+            </div>
+            <div class="result-box">
+                Q* = 10
+            </div>
+            <div class="verification">
+                ✓ <strong>Verificação:</strong> d²L/dQ² = -4 &lt; 0 → Ponto de máximo confirmado!
+            </div>
+        </div>
+
+        <!-- SLIDE 7: LUCRO MÁXIMO -->
+        <div class="slide">
+            <h2>Lucro Máximo</h2>
+            <div class="derivation">
+                L(10) = -100 + 40(10) - 2(10)²<br>
+                L(10) = -100 + 400 - 200<br>
+                <strong style="color: #10b981; font-size: 1.2em;">L(10) = R$ 100,00</strong>
+            </div>
+            <div class="result-box">
+                Lucro Máximo = R$ 100,00
+            </div>
+            <div class="verification">
+                <strong>Verificação:</strong><br>
+                RT(10) = 50 × 10 = R$ 500,00<br>
+                CT(10) = 100 + 10(10) + 2(10)² = R$ 400,00<br>
+                Lucro = R$ 500 - R$ 400 = <strong style="color: #10b981;">R$ 100,00 ✓</strong>
+            </div>
+            <div class="note">
+                <strong>Nota:</strong> Usar Gráfico 56 aqui
+            </div>
+        </div>
+
+        <!-- SLIDE 8: ANÁLISE MARGINAL -->
+        <div class="slide">
+            <h2>Por Que 10 Peças? Análise Marginal</h2>
+            <div class="formula-box">
+                RMg = CMg = 50
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-title">Receita Marginal</div>
+                    <p style="font-size: 1.2em; margin: 15px 0;">RMg = P = R$ 50</p>
+                    <p style="color: #64748b;">(constante em concorrência perfeita)</p>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-title">Custo Marginal</div>
+                    <p style="font-size: 1.2em; margin: 15px 0;">CMg = 10 + 4Q</p>
+                    <p style="color: #64748b;">Em Q=10: CMg = 10 + 4(10) = <strong>R$ 50</strong></p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                💡 A 10ª peça gera <strong>R$ 50</strong> e custa <strong>R$ 50</strong>
+            </div>
+            <div class="warning-box">
+                ⚠️ A 11ª peça custaria R$ 54 &gt; R$ 50 → Prejuízo!
+            </div>
+            <div class="note">
+                <strong>Nota:</strong> Usar Gráfico 57 aqui
+            </div>
+        </div>
+
+        <!-- SLIDE 9: PONTO DE FECHAMENTO -->
+        <div class="slide">
+            <h2>Ponto de Fechamento</h2>
+            <div class="derivation">
+                <strong>Custo Variável Médio:</strong><br><br>
+                CVMe = (10Q + 2Q²) / Q<br>
+                CVMe = 10 + 2Q<br><br>
+                <strong>Mínimo do CVMe:</strong><br>
+                dCVMe/dQ = 2 → CVMe sempre crescente<br>
+                CVMe mínimo = <strong style="color: #10b981;">R$ 10,00</strong> (quando Q → 0)
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-item" style="background: #f0fdf4; border: 3px solid #10b981;">
+                    <div class="comparison-title">Preço de Mercado</div>
+                    <div class="comparison-value">P = R$ 50</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-title">CVMe Mínimo</div>
+                    <div class="comparison-value">R$ 10</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                ✓ <strong>P = R$ 50 &gt;&gt; CVMe = R$ 10</strong> → Seguro operar!<br>
+                Maria deve operar no curto prazo se P ≥ R$ 10,00
+            </div>
+        </div>
+
+        <!-- SLIDE 10: IMPACTO DO CUSTO FIXO -->
+        <div class="slide">
+            <h2>E Se o Aluguel Aumentar?</h2>
+            <div class="highlight-box">
+                <strong>Cenário:</strong> CF aumenta de R$ 100 para R$ 200
+            </div>
+            <div class="derivation">
+                <strong>Nova função lucro:</strong><br>
+                L(Q) = 50Q - (200 + 10Q + 2Q²)<br>
+                L(Q) = -200 + 40Q - 2Q²<br><br>
+                <strong>Derivada:</strong><br>
+                dL/dQ = 40 - 4Q<br><br>
+                <strong style="color: #f97316;">CMg = 10 + 4Q (CF desaparece na derivada!)</strong>
+            </div>
+            <table>
+                <tr>
+                    <th></th>
+                    <th>CF = 100</th>
+                    <th>CF = 200</th>
+                </tr>
+                <tr>
+                    <td><strong>Q* ótimo</strong></td>
+                    <td>10 peças</td>
+                    <td><strong>10 peças</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Lucro</strong></td>
+                    <td>R$ 100</td>
+                    <td><strong>R$ 0</strong></td>
+                </tr>
+            </table>
+            <div class="highlight-box">
+                📌 <strong>Custos fixos não afetam Q*, apenas o lucro total!</strong>
+            </div>
+            <div class="note">
+                <strong>Nota:</strong> Usar Gráfico 58 aqui
+            </div>
+        </div>
+
+        <!-- SLIDE 11: RESUMO DAS RESPOSTAS -->
+        <div class="slide">
+            <h2>Resumo: Respostas às Questões</h2>
+            <table>
+                <tr>
+                    <th style="width: 60%;">Questão</th>
+                    <th style="width: 40%;">Resposta</th>
+                </tr>
+                <tr>
+                    <td>🎯 <strong>a)</strong> Quantidade ótima</td>
+                    <td><strong style="color: #10b981;">10 peças/mês ✓</strong></td>
+                </tr>
+                <tr>
+                    <td>💰 <strong>b)</strong> Lucro máximo</td>
+                    <td><strong style="color: #10b981;">R$ 100,00 ✓</strong></td>
+                </tr>
+                <tr>
+                    <td>⚠️ <strong>c)</strong> Preço mínimo de operação</td>
+                    <td><strong style="color: #10b981;">R$ 10,00 ✓</strong></td>
+                </tr>
+                <tr>
+                    <td>📊 <strong>d)</strong> Com CF = 200</td>
+                    <td><strong style="color: #10b981;">Q* = 10, Lucro = 0 ✓</strong></td>
+                </tr>
+            </table>
+            <div class="highlight-box" style="margin-top: 40px; text-align: center;">
+                Todas as decisões fundamentadas em cálculo diferencial e análise marginal!
+            </div>
+        </div>
+
+        <!-- SLIDE 12: LIÇÕES ECONÔMICAS -->
+        <div class="slide">
+            <h2>Lições Econômicas Universais</h2>
+            <div class="insight-item">
+                <span class="insight-icon">🎯</span>
+                <strong>1. Decisões na margem:</strong> RMg = CMg é a regra de ouro
+            </div>
+            <div class="insight-item">
+                <span class="insight-icon">💡</span>
+                <strong>2. CF não afeta Q*:</strong> Custos fixos impactam apenas o lucro total
+            </div>
+            <div class="insight-item">
+                <span class="insight-icon">📉</span>
+                <strong>3. Rendimentos marginais decrescentes:</strong> Cada unidade adicional custa mais
+            </div>
+            <div class="insight-item">
+                <span class="insight-icon">⏱️</span>
+                <strong>4. Curto prazo ≠ Longo prazo:</strong> No CP operamos se P &gt; CVMe
+            </div>
+            <div class="insight-item">
+                <span class="insight-icon">⚖️</span>
+                <strong>5. Eficiência:</strong> No ótimo, benefício marginal = custo marginal
+            </div>
+        </div>
+
+        <!-- SLIDE 13: APLICAÇÕES PRÁTICAS -->
+        <div class="slide">
+            <h2>Aplicações no Mundo Real</h2>
+            <div class="application-item">
+                <span class="application-icon">🚗</span>
+                <strong>Uber:</strong> Cada corrida extra vale a pena? Compare o ganho adicional com o custo (combustível, desgaste, tempo).
+            </div>
+            <div class="application-item">
+                <span class="application-icon">🍽️</span>
+                <strong>Restaurante:</strong> Abrir no jantar? Só se a receita adicional cobrir os custos variáveis (funcionários, insumos).
+            </div>
+            <div class="application-item">
+                <span class="application-icon">🏭</span>
+                <strong>Fábrica:</strong> Fazer hora extra? Apenas se o preço do produto cobrir o custo marginal elevado.
+            </div>
+            <div class="highlight-box" style="margin-top: 40px; text-align: center;">
+                💼 <strong>Análise marginal está presente em todas as decisões empresariais!</strong>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: CONCLUSÃO -->
+        <div class="slide">
+            <h2>Conclusão</h2>
+            <div class="quote-box">
+                "O cálculo diferencial fundamenta decisões que fazem a diferença entre lucro e prejuízo"
+            </div>
+            <div class="highlight-box" style="font-size: 1.4em; text-align: center;">
+                <strong>Maximizar lucro = encontrar onde benefício marginal = custo marginal</strong>
+            </div>
+            <div class="thank-you">
+                <h1>Obrigado!</h1>
+                <h3>Perguntas?</h3>
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+            </span>
+            <button class="btn" id="nextBtn" onclick="changeSlide(1)">Próximo →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            // Remove active class from all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Wrap around
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            else currentSlide = n;
+            
+            // Show current slide
+            slides[currentSlide].classList.add('active');
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(0);
+    </script>
+</body>
+</html>
